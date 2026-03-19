@@ -124,6 +124,7 @@ func (this QueryParam) DoQuery() {
 	ret.AudioFilePath = audioFilePath
 
 	ret.Print("", this.WithVoice)
+	this.AddWordToStudyList(ret)
 
 	if this.WithCache {
 		err := ret.SaveLocalDB(dbCache)

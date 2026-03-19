@@ -162,6 +162,26 @@ ydict -p 10
 ```
 ![](https://raw.githubusercontent.com/TimothyYe/ydict/master/snapshots/play.png)
 
+## 添加单词到eudic
+已按接口文档在查询后自动调用“新增生词”接口。实现点：
+  - 查询成功后调用 AddWordToStudyList（新增文件）
+  - 通过环境变量控制鉴权与参数，不设置 FRDIC_TOKEN 时静默跳过
+  
+修改/新增文件：
+  - query.go [+]
+  - studylist.go [+]
+使用方式（环境变量）
+在运行前设置以下变量（可放在可执行文件同目录 .env）：
+  - FRDIC_TOKEN：必填，接口授权 token（会自动补 NIS  前缀）
+  - FRDIC_LANGUAGE：可选，默认 en
+  - FRDIC_CATEGORY_IDS：可选，逗号分隔（如 0,12）
+示例 .env：
+```
+FRDIC_TOKEN=xxxx
+FRDIC_LANGUAGE=en
+FRDIC_CATEGORY_IDS=0
+```
+
 ## 帮助与更多信息
 
 命令行中，输入 "ydict" 获取更多帮助。
@@ -169,3 +189,4 @@ ydict -p 10
 ## 开源协议
 
 [MIT License](https://github.com/TimothyYe/ydict/blob/master/LICENSE)
+
